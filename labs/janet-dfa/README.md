@@ -145,3 +145,21 @@ The starter is deliberately incomplete. When your implementation is ready, predi
 Then temporarily add `(accepts? "10x")` just above the final `print` line and run again. Expect an invalid-input error. Remove the temporary line before committing. Explain why the empty word accepts, and why reaching `:even` partway through an input is insufficient.
 
 Use the same Git loop: edit, inspect, stage, review, commit and push. On GitHub, open your commit and show your partner the completed transition table and the two functions.
+
+## Janet DFA Parity Lab
+
+| Input  | Accepts? |
+| ---    | ---      |
+| ""     | true     |
+| "0"    | true     |
+| "1"    | false    |
+| "101"  | true     |
+| "1011" | false    |
+
+**Run output:** `All five DFA checks passed.`
+
+**Invalid input:** `(accepts? "10x")` raises `error: Invalid input byte or incomplete transition table`, because `x` is not in the alphabet {0, 1}.
+
+**Why the empty word accepts:** the start state is `:even` and it is accepting. With no input there are no transitions, so the DFA stays in `:even` (zero 1s is even).
+
+**Why reaching `:even` partway is not enough:** acceptance depends only on the state after the last symbol. `"1011"` is in `:even` after `"101"`, but the final `1` moves it to `:odd`, so it rejects.
